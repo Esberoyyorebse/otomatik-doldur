@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<style>
+  body { width: 290px; font: 14px system-ui, sans-serif; margin: 12px; }
+  button { width: 100%; padding: 8px; margin: 4px 0; cursor: pointer; }
+  #toggle { padding: 12px; font-size: 16px; font-weight: 600; border: 0; border-radius: 6px; color: #fff; }
+  .on { background: #2f9e44; }
+  .off { background: #c92a2a; }
+  label { display: block; margin: 8px 0 2px; }
+  input[type=number], input[type=text] { width: 100px; }
+  small { color: #666; display: block; }
+  #status { margin: 6px 0; font-weight: 600; }
+  details { margin-top: 10px; }
+</style>
+</head>
+<body>
+  <button id="toggle">Başlat</button>
+  <div id="status"></div>
+  <small>Ekrandaki yazıyı kendisi bulur, kutuya yazar ve Tamam'a basar.</small>
+
+  <label>Yazı bu kadar ms değişmezse yaz (harf harf geliyorsa artırın)</label>
+  <input type="number" id="settle" min="0" step="100">
+
+  <label>Harf arası bekleme (ms) — 0 = anında yaz</label>
+  <input type="number" id="delay" min="0">
+
+  <label><input type="checkbox" id="clear"> Yazmadan önce kutuyu temizle</label>
+  <label><input type="checkbox" id="click"> Yazınca Tamam'a tıkla</label>
+  <label>Düğme yazısı (| ile ayırın) <input type="text" id="btnText"></label>
+
+  <details>
+    <summary>Gelişmiş: elle seçim</summary>
+    <small>Otomatik yanlış yeri bulursa buradan elle gösterin.</small>
+    <button id="pickSrc">Okunacak yazıyı seç</button>
+    <small id="srcInfo"></small>
+    <button id="pickDst">Yazılacak kutuyu seç</button>
+    <small id="dstInfo"></small>
+    <button id="pickBtn">Tamam düğmesini seç</button>
+    <small id="btnInfo"></small>
+    <button id="reset">Hepsini otomatiğe döndür</button>
+  </details>
+
+<script src="popup.js"></script>
+</body>
+</html>

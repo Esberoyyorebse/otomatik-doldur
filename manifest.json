@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Otomatik Doldur",
+  "version": "2.0",
+  "description": "Ekrandaki yazıyı kendisi bulur, kutuya yazar ve Tamam'a basar.",
+  "permissions": ["storage", "activeTab"],
+  "action": { "default_popup": "popup.html", "default_title": "Otomatik Doldur" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
